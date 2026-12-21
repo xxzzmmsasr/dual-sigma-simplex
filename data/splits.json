@@ -1,0 +1,68 @@
+{
+  "prefix_length": 8,
+  "generation": {
+    "a": [
+      -1,
+      1
+    ],
+    "b": [
+      0.5,
+      8
+    ],
+    "radius": 1,
+    "epsilon": [
+      0.005,
+      0.05
+    ],
+    "budget": [
+      1,
+      3
+    ]
+  },
+  "tolerance_for_cross_platform_reconstruction": 1e-10,
+  "reference_depth_unit": "actual updates",
+  "splits": {
+    "train": {
+      "n": 100000,
+      "seed": 43,
+      "depth": {
+        "2": 32676,
+        "1": 33589,
+        "3": 30451,
+        "0": 3284
+      },
+      "archive_compared": true,
+      "nonidentical_rows": 1304,
+      "max_abs_diff": 2.842170943040401e-14,
+      "archive_sha256": "b00b70ae717a4449873047a43959df47e055c7eb05decb63e2be5aa2196e14ad"
+    },
+    "validation": {
+      "n": 5000,
+      "seed": 44,
+      "depth": {
+        "2": 1584,
+        "1": 1731,
+        "3": 1521,
+        "0": 164
+      },
+      "archive_compared": true,
+      "nonidentical_rows": 69,
+      "max_abs_diff": 7.105427357601002e-15,
+      "archive_sha256": "340dcbfba92e57064f621d8c3da8973c67f95b95efbd4ab320459414eff67fbf"
+    },
+    "test": {
+      "n": 5000,
+      "seed": 20261219,
+      "depth": {
+        "2": 1637,
+        "3": 1523,
+        "1": 1670,
+        "0": 170
+      },
+      "archive_compared": true,
+      "nonidentical_rows": 65,
+      "max_abs_diff": 1.4210854715202004e-14,
+      "archive_sha256": "de522bb598f39ea9c4a1dd94c5d296781c741fd95483fb5fe990b682be2330b5"
+    }
+  }
+}
