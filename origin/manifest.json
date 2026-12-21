@@ -1,0 +1,232 @@
+{
+  "simplex/README.md": {
+    "set": "all",
+    "sha256": "f20e244722cf64d8295f4a3bff123058b401592bad61debf6aa296027f716300",
+    "size": 3529
+  },
+  "simplex/control-3epochs/1m/config.json": {
+    "set": "all",
+    "sha256": "2f20f3c4cd2906c87c6f1de608688de63a6034d7ef9e2a7cd89b9e01e316d0c9",
+    "size": 658
+  },
+  "simplex/control-3epochs/1m/last.pt": {
+    "set": "all",
+    "sha256": "f9ea16adbd70309b1b5e68fbce86e51314491d91b7c006300035675e0450d59c",
+    "size": 4016528
+  },
+  "simplex/control-3epochs/1m/train.jsonl": {
+    "set": "all",
+    "sha256": "19f6b8ff7db82ed3dde272d05030316f429b639f290019b2a663fe486cc93c7b",
+    "size": 1899
+  },
+  "simplex/data/short-test.jsonl": {
+    "set": "all",
+    "sha256": "de522bb598f39ea9c4a1dd94c5d296781c741fd95483fb5fe990b682be2330b5",
+    "size": 3440332
+  },
+  "simplex/data/short-train.jsonl": {
+    "set": "train",
+    "sha256": "b00b70ae717a4449873047a43959df47e055c7eb05decb63e2be5aa2196e14ad",
+    "size": 65076932
+  },
+  "simplex/data/short-validation.jsonl": {
+    "set": "all",
+    "sha256": "340dcbfba92e57064f621d8c3da8973c67f95b95efbd4ab320459414eff67fbf",
+    "size": 3425795
+  },
+  "simplex/data/splits.json": {
+    "set": "all",
+    "sha256": "970055477ad733366091cb645a9a4feefac938f36ebb4c1271a0174368017c83",
+    "size": 1436
+  },
+  "simplex/demo.py": {
+    "set": "all",
+    "sha256": "910c60d8e05174f595290d5ecf61ae8494e3292f8583e74e5837b0f0311e1e44",
+    "size": 1106
+  },
+  "simplex/requirements.txt": {
+    "set": "all",
+    "sha256": "6a613c9e566930e7c51fd4c1b165052d3f0119f7b6d9764d742053d123389ffc",
+    "size": 38
+  },
+  "simplex/runs/1m/test/predictions.jsonl": {
+    "set": "main",
+    "sha256": "ec30090f8e66e1ef14b174d39cc730e0217c7fdd84d6e257abd3c476900a5013",
+    "size": 5873449
+  },
+  "simplex/runs/1m/validation/predictions.jsonl": {
+    "set": "main",
+    "sha256": "e539883b163ce9818b609b883262818fa8a84489c137c8447f4144cc50048d56",
+    "size": 5876734
+  },
+  "simplex/runs/3.16m/best.pt": {
+    "set": "main",
+    "sha256": "47ac255ce0417df835114d9c455ff8c05722eb8b47cb3f6845e02813f52266c6",
+    "size": 12673708
+  },
+  "simplex/runs/3.16m/config-initial.json": {
+    "set": "main",
+    "sha256": "a0a331c7da05852e6723085fcd3da0c7bbe17c7b113b8b11786a5e73cff1277a",
+    "size": 1161
+  },
+  "simplex/runs/3.16m/config.json": {
+    "set": "main",
+    "sha256": "ea8c81c0e2ee4794e6b6acb73c2ccdd7fe41bc28442cd2f2239d0fd3c12f4198",
+    "size": 1415
+  },
+  "simplex/runs/3.16m/epochs.csv": {
+    "set": "main",
+    "sha256": "4da424ee5c46bd75626e55abae6b800ec9cdc719c5cf14811321e2ed2443d11b",
+    "size": 7664
+  },
+  "simplex/runs/3.16m/test/metrics.json": {
+    "set": "main",
+    "sha256": "1efee56c8f1d11c82be7f3233c1e761a7b5d9000696c2b92a7ea7301d66e3785",
+    "size": 4478
+  },
+  "simplex/runs/3.16m/test/predictions.jsonl": {
+    "set": "main",
+    "sha256": "571495ab9e261bd29eae4195017149e9aff28f4a2413686c97ece31f00afca5f",
+    "size": 5824848
+  },
+  "simplex/runs/3.16m/train.jsonl": {
+    "set": "main",
+    "sha256": "c1fa3788bd276fcc7db9abd16f736e9d322822f2d4473ea0970c161cb13a8d94",
+    "size": 42692
+  },
+  "simplex/runs/3.16m/validation/metrics.json": {
+    "set": "main",
+    "sha256": "803c4534ab76ceaa8335ce266984c7af1fd47f46bd48279b3813c2d786444e3a",
+    "size": 4644
+  },
+  "simplex/runs/3.16m/validation/predictions.jsonl": {
+    "set": "main",
+    "sha256": "6356f9ef6ae1eeafb6ff299bb54b3fdc71d37b8d78fb8f1b0b9c88b617e1006e",
+    "size": 5821068
+  },
+  "simplex/runs/333k/test/predictions.jsonl": {
+    "set": "main",
+    "sha256": "4ce35b754cb29664ede7251b2bb36e94a246e6b5d85e6a8aa907b32d27db5770",
+    "size": 5943214
+  },
+  "simplex/runs/333k/validation/predictions.jsonl": {
+    "set": "main",
+    "sha256": "3a4517a7325798bf1ba0bc7129fcaaef2fcecdf449ad74247fe4055d56a857fb",
+    "size": 5948011
+  },
+  "simplex/simplex/__init__.py": {
+    "set": "all",
+    "sha256": "c2f6a263cd66236156de68dbe40a70aa9f124c629b02ccddf5661ab6a84fde35",
+    "size": 55
+  },
+  "simplex/simplex/checker.py": {
+    "set": "all",
+    "sha256": "cad31539554207bbf96db188e5ee92c5a847e3c28a9a62f30c5714221ecfa11b",
+    "size": 3808
+  },
+  "simplex/simplex/data.py": {
+    "set": "all",
+    "sha256": "7aafa45f56f34182342f088d314ad81d68b56364da35128e5f5a21690fe3a0e8",
+    "size": 3343
+  },
+  "simplex/simplex/evaluate.py": {
+    "set": "all",
+    "sha256": "eece928d8363a705d1766a98478a48df5e61791e0573e118348f58b388d06716",
+    "size": 8205
+  },
+  "simplex/simplex/evaluate_discrete.py": {
+    "set": "all",
+    "sha256": "3d6ee4396dee4b3d49bd07a82bda6b1cf9f7ae4a48277347089ec56fa8f3fe21",
+    "size": 4877
+  },
+  "simplex/simplex/joint_mixed.py": {
+    "set": "all",
+    "sha256": "1ed1336aaa0e3b86e74d48534d3170e6f886a0281358b0a6d89d8f1270c1f882",
+    "size": 4887
+  },
+  "simplex/simplex/joint_scalar.py": {
+    "set": "all",
+    "sha256": "4303f76980e8b31876661c5d1d9b30b9b61aaaf0e00ac050f136028dabeb6510",
+    "size": 6282
+  },
+  "simplex/simplex/model.py": {
+    "set": "all",
+    "sha256": "d1a6b83bcbe9af56f21aaa65c20e07b1a3a3dff2ea86cee8deeb63214205770a",
+    "size": 3815
+  },
+  "simplex/simplex/runtime.py": {
+    "set": "all",
+    "sha256": "0962048c570b7f9cbac8790d457cb72775af74536bb13c13f186c068d38df455",
+    "size": 665
+  },
+  "simplex/simplex/scoring.py": {
+    "set": "all",
+    "sha256": "be7afdc21e37870ba6f4928272aed0dc60757791fe2a90161e93244986024528",
+    "size": 4717
+  },
+  "simplex/simplex/simplex_discrete.py": {
+    "set": "all",
+    "sha256": "610408edc9e00fe68fed69ebf924b6bfa8d6fa16846e3c74eba1b1811f5602b5",
+    "size": 8182
+  },
+  "simplex/simplex/solver.py": {
+    "set": "all",
+    "sha256": "731a7225c03c8d5440be60b7b470fbe1bc2be8549169d74f35633dc13abf09e2",
+    "size": 2244
+  },
+  "simplex/task4/discrete-5dp/1m/config.json": {
+    "set": "all",
+    "sha256": "8d02726cdd9cadd1381ee49764d6ecfd7c863ebe5ed72ddec727b9801117d2e6",
+    "size": 1180
+  },
+  "simplex/task4/discrete-5dp/1m/epoch-3.pt": {
+    "set": "all",
+    "sha256": "ee08a236b1f9be09e523346bb72df854bb8cde24d8f89758cc1812ebd6ed7497",
+    "size": 4013544
+  },
+  "simplex/task4/discrete-5dp/1m/train.jsonl": {
+    "set": "all",
+    "sha256": "e31d9086ea202e7b55329d59c39da39193188567c90e5ed10136e082e4a609ad",
+    "size": 7486
+  },
+  "simplex/task4/results.csv": {
+    "set": "all",
+    "sha256": "cad230b4bafae9e893c6356085aed11e18e290cd7231ff235e50f30e7a7248b6",
+    "size": 955
+  },
+  "simplex/task4/shared/1m/config.json": {
+    "set": "all",
+    "sha256": "a76e145cc98d8d0d28e818bfeb1e39ce371268cc525f84976048e02939aaedf2",
+    "size": 634
+  },
+  "simplex/task4/shared/1m/last.pt": {
+    "set": "all",
+    "sha256": "f5d99e3802634e1c1594636bae55002b86c4859072081f52b565d62a87dc8775",
+    "size": 4015190
+  },
+  "simplex/task4/shared/1m/train.jsonl": {
+    "set": "all",
+    "sha256": "0a90b2565abe90b014c857217147298f3451ae22bdac4bdc9077919d3f89bb8a",
+    "size": 1898
+  },
+  "simplex/trace-statistics.json": {
+    "set": "main",
+    "sha256": "69df8da8ad4f65f6fd9b02f18cfc3a8c48146db7a1e2e33f8e650663947158fb",
+    "size": 10286
+  },
+  "simplex/train.py": {
+    "set": "all",
+    "sha256": "8c809389a9639bcc5e08ebc38f405cf8b6e5d1d6e1bca53d2a50a94fadc07dda",
+    "size": 12313
+  },
+  "simplex/train_fixed.py": {
+    "set": "all",
+    "sha256": "6d13ca195fd1fc16799b4bfd45437baf668358e41f00ca9b70a83401c99f4db7",
+    "size": 3514
+  },
+  "simplex/verify_report.py": {
+    "set": "all",
+    "sha256": "d69805e1f0c9a51549a32bf5a2d4686eca98d7023c3f356ee37f2e674399c025",
+    "size": 3482
+  }
+}

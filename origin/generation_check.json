@@ -1,0 +1,62 @@
+{
+  "train": {
+    "n": 100000,
+    "seed": 43,
+    "depth": {
+      "2": 32676,
+      "1": 33589,
+      "3": 30451,
+      "0": 3284
+    },
+    "archive_compared": true,
+    "nonidentical_rows": 1304,
+    "max_abs_diff": 2.842170943040401e-14
+  },
+  "validation": {
+    "n": 5000,
+    "seed": 44,
+    "depth": {
+      "2": 1584,
+      "1": 1731,
+      "3": 1521,
+      "0": 164
+    },
+    "archive_compared": true,
+    "nonidentical_rows": 69,
+    "max_abs_diff": 7.105427357601002e-15
+  },
+  "test": {
+    "n": 5000,
+    "seed": 20261219,
+    "depth": {
+      "2": 1637,
+      "3": 1523,
+      "1": 1670,
+      "0": 170
+    },
+    "archive_compared": true,
+    "nonidentical_rows": 65,
+    "max_abs_diff": 1.4210854715202004e-14
+  },
+  "distinct_pairs": 110000,
+  "injected_errors_detected": [
+    12,
+    13,
+    14,
+    17,
+    23,
+    25
+  ],
+  "main_validation": {
+    "parseable": 4990,
+    "legal": 3088,
+    "joint": 3061,
+    "answer": 4177
+  },
+  "main_test": {
+    "parseable": 4989,
+    "legal": 3154,
+    "joint": 3109,
+    "answer": 4162
+  }
+}
