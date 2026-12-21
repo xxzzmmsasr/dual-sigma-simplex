@@ -1,0 +1,108 @@
+{
+  "split": "test",
+  "device": "cpu",
+  "decoding": "greedy",
+  "epoch": 3,
+  "teacher_forced": {
+    "all": {
+      "correct": 330202,
+      "targets": 698314,
+      "accuracy": 0.47285605043003576
+    },
+    "symbol": {
+      "correct": 34463,
+      "targets": 37182,
+      "accuracy": 0.9268732182238718
+    },
+    "digits": {
+      "correct": 141526,
+      "targets": 502538,
+      "accuracy": 0.28162248426984626
+    }
+  },
+  "max_total_tokens": 1024,
+  "mean_reference_tokens": 218.1596,
+  "mean_reference_objects": 27.5608,
+  "mean_generated_tokens": 115.6788,
+  "free": {
+    "seconds": 128.1369113889998,
+    "samples": 5000,
+    "tolerance": 0.1,
+    "parseable": 4992,
+    "eos": 5000,
+    "matched": 371,
+    "legal": 0,
+    "joint": 0,
+    "converged": 452,
+    "replay_pass": 0,
+    "mean_updates": 1.4582,
+    "reference_mean_updates": 1.9026,
+    "first_layout_errors": {
+      "CONTRACT_OUT -> EXPAND": 536,
+      "ACCEPT_REFLECT -> CONTRACT_IN": 55,
+      "REFLECT -> RETURN": 740,
+      "CONTRACT_IN -> EXPAND": 1201,
+      "ACCEPT_REFLECT -> ACCEPT_EXPAND": 310,
+      "CONTRACT_IN -> CONTRACT_OUT": 241,
+      "RETURN -> REFLECT": 138,
+      "ACCEPT_REFLECT -> CONTRACT_OUT": 49,
+      "ACCEPT_REFLECT -> EXPAND": 529,
+      "CONTRACT_OUT -> CONTRACT_IN": 107,
+      "CONTRACT_IN -> ACCEPT_REFLECT": 378,
+      "CONTRACT_OUT -> ACCEPT_REFLECT": 136,
+      "ACCEPT_EXPAND -> ACCEPT_REFLECT": 39,
+      "EXPAND -> CONTRACT_IN": 39,
+      "EXPAND -> ACCEPT_REFLECT": 85,
+      "EXPAND -> CONTRACT_OUT": 34,
+      "SHRINK -> ACCEPT_CONTRACT": 8,
+      "point -> scalar": 1,
+      "ACCEPT_CONTRACT -> <EOS>": 2,
+      "scalar -> <INVALID>": 1
+    },
+    "first_replay_error_positions": {
+      "8": 4411,
+      "9": 527,
+      "11": 5,
+      "10": 54,
+      "12": 3
+    },
+    "point_error": {
+      "count": 4992,
+      "mean": 0.5536100507056612,
+      "median": 0.47832860282362233,
+      "p90": 1.0177429809853122
+    },
+    "value_error": {
+      "count": 4992,
+      "mean": 0.35158101468892866,
+      "median": 0.16799513377644223,
+      "p90": 0.9256209630619237
+    },
+    "self_error": {
+      "count": 4992,
+      "mean": 0.5411912482929546,
+      "median": 0.2805735119855497,
+      "p90": 0.9740184434855655
+    },
+    "thresholds": {
+      "1.0": {
+        "point": 4461,
+        "value": 4556,
+        "both": 4065,
+        "matched_point": 343
+      },
+      "0.1": {
+        "point": 187,
+        "value": 1827,
+        "both": 110,
+        "matched_point": 27
+      },
+      "0.01": {
+        "point": 3,
+        "value": 320,
+        "both": 1,
+        "matched_point": 2
+      }
+    }
+  }
+}
