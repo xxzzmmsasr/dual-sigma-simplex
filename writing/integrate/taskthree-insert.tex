@@ -1,0 +1,260 @@
+% XeLaTeX。请在主文档的导言区加载示例所列宏包，正文中直接使用 \input。
+% 默认主文件与图同目录。若放到子目录，先定义 \def\TaskThreeNMPath{integrate/}。
+% 所有局部设置在片段结束后撤销。保留主文档页眉、页脚、页码与 PDF 元数据。
+\clearpage
+\begingroup
+\ifdefined\TaskThreeNMPath\else\def\TaskThreeNMPath{}\fi
+\ifdefined\href\let\TaskThreeNMHref\href\else\def\TaskThreeNMHref#1#2{#2}\fi
+\definecolor{TaskThreeNMInk}{HTML}{18344A}
+\definecolor{TaskThreeNMAccent}{HTML}{006E68}
+\definecolor{TaskThreeNMMuted}{HTML}{466174}
+\definecolor{TaskThreeNMPale}{HTML}{EBF5F3}
+\definecolor{TaskThreeNMLine}{HTML}{A8BFC7}
+\definecolor{TaskThreeNMRust}{HTML}{AE4720}
+\newcommand{\TaskThreeNMTopic}[1]{\par{\sffamily\bfseries\color{TaskThreeNMInk}\fontsize{20}{26}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\TaskThreeNMSub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{TaskThreeNMAccent}\fontsize{13}{17}\selectfont #1\par}\nopagebreak}
+\newcommand{\TaskThreeNMNote}[1]{{\color{TaskThreeNMMuted}\fontsize{9.3}{13.4}\selectfont #1\par}}
+\newcommand{\TaskThreeNMBoxnote}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{8pt}\colorbox{TaskThreeNMPale}{\parbox{\dimexpr\linewidth-16pt\relax}{\color{TaskThreeNMInk}#1}}\par\endgroup}
+\newcommand{\TaskThreeNMThd}{\rowcolor{TaskThreeNMPale}}
+\newcommand{\TaskThreeNMR}{\mathbb{R}}
+\newcommand{\TaskThreeNMNorm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\TaskThreeNMOp}[1]{\texttt{#1}}
+\newcommand{\TaskThreeNMEmphc}[1]{{\bfseries\color{TaskThreeNMAccent}#1}}
+\newcommand{\TaskThreeNMSrc}[2]{\TaskThreeNMHref{https://github.com/Xhu666/dual-sigma-interleaved-generation/blob/397a556db8a7febe79e03d2b9d8937873bc4d061/#1}{#2}}
+
+% 每页按原文的 166 mm 行宽排版，宽度或高度不足时整体等比例缩小。
+% 盒子 0 只在下方的局部分组中使用，分组结束即还原。
+\chardef\TaskThreeNMBox=0
+\def\TaskThreeNMStart{%
+  \par\begingroup
+  \begin{lrbox}{\TaskThreeNMBox}%
+  \begin{minipage}{166mm}%
+  \normalfont\linespread{1.3}\selectfont
+  \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}%
+  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.26}%
+  \color{TaskThreeNMInk}%
+  \fontsize{10.8}{16.4}\selectfont
+  \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}%
+}
+\def\TaskThreeNMStop{%
+  \end{minipage}%
+  \end{lrbox}%
+  \ifdim\wd\TaskThreeNMBox>\linewidth
+    \sbox{\TaskThreeNMBox}{\resizebox{\linewidth}{!}{\usebox{\TaskThreeNMBox}}}%
+  \fi
+  \ifdim\dimexpr\ht\TaskThreeNMBox+\dp\TaskThreeNMBox\relax>\dimexpr\textheight-1pt\relax
+    \sbox{\TaskThreeNMBox}{\resizebox*{!}{\dimexpr\textheight-1pt\relax}{\usebox{\TaskThreeNMBox}}}%
+  \fi
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \noindent\makebox[\linewidth][c]{\raisebox{\depth}{\usebox{\TaskThreeNMBox}}}\par
+  \clearpage\endgroup
+}
+
+% 正文 1
+\TaskThreeNMStart
+\TaskThreeNMTopic{仿射子空间积分与双尺度解码}
+\textbf{研究问题}\quad 在单纯形搜索中，模型每次既要判断接下来应输出什么对象，又要在输出数值时给出相应坐标或函数值。这两项预测能否共用一个尺度？我们从统一的概率模型出发，证明共享尺度可能限制单步拟合，再用相同训练预算下的模型检验拆分尺度后的整链表现。
+\TaskThreeNMSub{1\quad 用混合测度统一三类对象}
+以反射过程为例，模型依次生成指令 $\TaskThreeNMOp{REFLECT}$、反射点 $R$、函数值 $f(R)$，随后决定是否扩张。给定历史表示 $h$，把下一对象写成 $(J,Y)$。候选集 $\mathcal J$ 含十个可输出符号、一个标量槽和一个二维点槽。每条指令都是独立类别，起始符与填充符不参与竞争。
+\[
+\mathcal Z=\bigsqcup_{j\in\mathcal J}(\{j\}\times\TaskThreeNMR^{d_j}),\qquad
+\nu=\sum_{j\in\mathcal J}\delta_j\otimes\lambda_{d_j}.
+\]
+这里 $d_j\in\{0,1,2\}$，$\lambda_0$ 给单点 $\TaskThreeNMR^0$ 赋单位质量，其余为对应维数的 Lebesgue 测度。标签使几何上重叠的对象仍可区分。借鉴直和测度的构造 [1]，令相对于 $\nu$ 的联合密度为 $p(j,y\mid h)=\pi_j(h)f_j(y\mid h)$。符号约定 $f_j=1$，连续槽满足 $\int f_j\,d\lambda_{d_j}=1$。
+\TaskThreeNMSub{2\quad 由正交投影得到候选概率}
+设查询 $q=q(h)\in\TaskThreeNMR^H$，候选表示为 $E_j(y)=b_j+U_j y$。对连续槽，假设 $U_j$ 满列秩且经正交化满足 $U_j^\top U_j=I_{d_j}$。不同槽之间无需正交。令
+\[
+\mu_j=U_j^\top(q-b_j),\qquad D_j^2=\TaskThreeNMNorm{q-b_j-U_j\mu_j}^2.
+\]
+对符号，取 $D_j=\TaskThreeNMNorm{q-b_j}$，省略数值项。投影残差与 $U_j$ 的列空间正交 [2]，故
+\[
+\TaskThreeNMNorm{q-E_j(y)}^2=D_j^2+\TaskThreeNMNorm{y-\mu_j}^2.
+\]
+给定 $\sigma_s>0$，固定归一化单位，各候选取相同核幅度。沿槽内坐标积分得
+\begin{align*}
+ M_j&=\int_{\TaskThreeNMR^{d_j}}\exp\left(-\frac{\TaskThreeNMNorm{q-E_j(y)}^2}{2\sigma_s^2}\right)d\lambda_{d_j}(y)\\
+ &=\exp\left(-\frac{D_j^2}{2\sigma_s^2}\right)(\sqrt{2\pi}\,\sigma_s)^{d_j},
+ &\pi_j&=\frac{M_j}{\sum_{i\in\mathcal J}M_i}.
+\end{align*}
+\TaskThreeNMBoxnote{\textbf{为什么要积分？}\quad 离散符号有概率质量，连续值在某一点只有密度。积分后比较的是各候选的总质量。若标量槽与符号等距，二者的质量比为 $\sqrt{2\pi}\,\sigma_s$。改变尺度甚至能改变候选排序。}
+\TaskThreeNMNote{数值统一除以训练集均方根 $S=5.03029579$，评分时乘回 $S$。跨维度质量依赖所选单位、参考测度及核幅度。本文固定这三项约定。}
+\TaskThreeNMStop
+
+% 正文 2
+\TaskThreeNMStart
+\TaskThreeNMTopic{共享尺度如何约束分类和回归}
+\TaskThreeNMSub{3\quad 一份似然中的两种尺度}
+在共享模型 A 中，将上述高斯核在槽内归一化，连续条件分布为 $\mathcal N(\mu_j,\sigma_s^2 I_{d_j})$。放开尺度约束后，模型 C 保留 $\pi_j$ 与 $\mu_j$ 的计算方式，另设 $\sigma_v>0$，令
+\[
+Y\mid J=j,h\sim\mathcal N(\mu_j,\sigma_v^2 I_{d_j})\quad(d_j>0).
+\]
+由于每个条件密度的积分为 1，$\sum_j\int \pi_j f_j\,d\lambda_{d_j}=1$。两尺度不同时，这个分解依然定义了合法联合分布。记真实槽位为 $k$，残差 $e=\mu_k-y$，$s=\log\sigma_s$，$v=\log\sigma_v$。单步负对数似然为
+\[
+\ell=\underbrace{-\log\pi_k}_{\ell_s\ \text{槽位损失}}
++\underbrace{d_k\log(\sqrt{2\pi}\,\sigma_v)+\frac{\TaskThreeNMNorm e^2}{2\sigma_v^2}}_{\ell_v\ \text{数值损失}}.
+\]
+离散目标的数值项为零。对真实前缀做教师强制训练，轨迹联合密度为各步条件密度的乘积。批损失对全部有效目标对象取平均，跳过前 8 个输入及填充位，计入结束符。
+\TaskThreeNMSub{同一尺度会收到相反的梯度}
+固定查询与几何表示。由 $a_j=\log M_j$ 和 $\partial_s a_j=d_j+D_j^2/\sigma_s^2$，得到
+\begin{align*}
+g_s=\partial_s\ell_s
+ &=\sum_j\pi_j\left(d_j+\frac{D_j^2}{\sigma_s^2}\right)
+ -\left(d_k+\frac{D_k^2}{\sigma_s^2}\right),\\
+g_v=\partial_v\ell_v&=d_k-\frac{\TaskThreeNMNorm e^2}{\sigma_v^2},\qquad
+\nabla_{\mu_k}\ell_v=\frac{e}{\sigma_v^2}.
+\end{align*}
+数值尺度增大一倍，同一残差对应的均值梯度缩小为四分之一 [3]。槽位尺度还会改变不同维度的相对质量。若 A 强制 $s=v$，共享输出接收 $g_s+g_v$。令 $s=m+\delta$、$v=m-\delta$，则 $\partial_\delta\ell=g_s-g_v$。当 $g_s=-g_v\ne0$ 时，共享方向梯度为零，沿拆分方向仍可下降。
+\TaskThreeNMSub{4\quad 双尺度怎样包含共享模型}
+\textbf{命题一}\quad 保持主干宽度、查询及嵌入结构一致，$\mathcal P_A\subseteq\mathcal P_C$。
+\par\textbf{证明}\quad A 的尺度头为 $w^\top h+c$。把 $w,c$ 分别复制到 C 的两个线性读出，保留其余权重，即对任意前缀有 $s=v$。此时槽位概率、条件均值和方差逐项相同。由自回归分解，两模型对任意相同长度的已终止轨迹给出相同联合密度。\hfill$\square$
+\TaskThreeNMBoxnote{C 新增 $H+1$ 个参数。两种损失仍共同更新查询、嵌入与主干。包含关系保证同一目标下的最优损失下确界不会升高，有限步训练的测试成功率仍需实测。}
+\TaskThreeNMStop
+
+% 正文 3
+\TaskThreeNMStart
+\TaskThreeNMTopic{一个能手算并在解码器中复现的反例}
+\textbf{命题二}\quad 存在与项目相同的十二类候选，使得在固定查询和几何表示时，即便共享尺度达到单步损失的全局最小值，拆分尺度仍能严格降低该损失。
+\TaskThreeNMSub{构造等距候选}
+取 $q=0\in\TaskThreeNMR^3$。十个符号位于单位圆上，坐标为 $(\cos(k\pi/5),\sin(k\pi/5),0)$，$k=0,\ldots,9$。标量直线为 $(y,0,1)$，二维平面为 $(u,w,-1)$。所有候选都有 $D_j=1$，两个连续槽的投影均值为零。取真实对象为标量 $y=1/(2\sqrt{2\pi})$。令
+\[
+ t=\sqrt{2\pi}\,\sigma_s,\qquad r=\sqrt{2\pi}\,\sigma_v .
+\]
+消去公共因子后，每个符号的相对质量为 1，标量质量为 $t$，平面质量为 $t^2$。所以标量槽的概率为 $t/(10+t+t^2)$，单步损失化为
+\[
+ L(t,r)=\log(10/t+1+t)+\log r+\frac{1}{8r^2}.
+\]
+\TaskThreeNMSub{比较两个全局最优解}
+\textbf{共享尺度 A}\quad 令 $t=r=e^x$，得到 $L_A(x)=\log(10+e^x+e^{2x})+e^{-2x}/8$。第一项是仿射函数的 log-sum-exp，具有凸性，第二项严格凸。由于 $L_A'(0)=3/12-1/4=0$，唯一最小点是 $t=r=1$。此时 $(g_s,g_v)=(-3/4,3/4)$，两项恰好抵消。
+\par\textbf{双尺度 C}\quad 由 $10/t+t\ge2\sqrt{10}$ 知第一项在 $t=\sqrt{10}$ 最小。后两项对 $r$ 的导数为 $(4r^2-1)/(4r^3)$，在 $r=1/2$ 处由负变正。因此
+\[
+\min L_A-\min L_C
+=\log\frac{24}{1+2\sqrt{10}}-\frac{3}{8}
+\approx\mathbf{0.811821}\ \text{nat}>0.\quad\square
+\]
+\vspace{2pt}
+\begin{minipage}[c]{.55\linewidth}
+\includegraphics[width=\linewidth]{\TaskThreeNMPath taskthree-scales.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}
+{\sffamily\bfseries\color{TaskThreeNMAccent}图 1\quad 单步损失的等高线}\par
+\small 橙色虚线是共享模型允许的参数集合。A 在约束线上取到最小值 2.609907。C 的最小值为 1.798085，位于线外。\par
+\TaskThreeNMNote{将三维构造补零到四维，直接调用两个解码器的 \TaskThreeNMOp{nll}。损失及梯度与解析值的最大绝对差在 $4.45\times10^{-16}$ 以内。}
+\end{minipage}
+\par\TaskThreeNMNote{反例只改变给定表示下的两个尺度。它说明约束可以严格影响拟合，不能把例中的差值当作真实模型的平均收益。}
+\TaskThreeNMStop
+
+% 正文 4
+\TaskThreeNMStart
+\fontsize{10.8}{15.6}\selectfont
+\renewcommand{\arraystretch}{1.10}
+\TaskThreeNMTopic{单因素对照中的实际收益}
+\TaskThreeNMSub{5\quad 在同一批题上改变尺度的共享方式}
+\textbf{事前预测}\quad 参考已公开的验证集结果，在本次测试前选定自由生成联合成功率，预期 $\Delta=\mathrm{Joint}_C-\mathrm{Joint}_A>0$。若 $\Delta\le0$，该方向性预测不获支持。预先选取有完整对照、成功数较充足的 1M 档。该预测属于已有探索后的复核。
+\par\textbf{实验设置}\quad 复用项目组 1M 规模、固定训练 3 轮的两份权重。相同的 10 万道训练题、种子 46、3 层 4 头、宽度 160、批量 64、AdamW 和 4,695 次更新。A、C 分别有 999,896 和 1,000,057 个参数，差值 161 对应一个读出。两组均从 8 个输入对象开始，每题贪心生成一次，上限 128 个位置。
+\par\textbf{评测口径}\quad 测试集种子为 20261219，预算 $K\in\{1,2,3\}$。这批题曾用于任务二选模后的复核。每组分母均为 5,000，解析失败计失败。答案正确要求返回点欧氏误差和返回值绝对误差均小于 0.1。整链合法要求指令、槽位、终止位置与参考一致，且对生成状态逐步回放通过。联合成功要求两者同时成立。
+\TaskThreeNMNote{任务二的 62.18\% 来自 316 万参数、训练至第 38 轮的主模型。该结果单列，不能与这里的 A 组相减来估计双尺度的作用。}
+\TaskThreeNMSub{双尺度模型净多通过 63 题}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\TaskThreeNMThd 指标 & A 共享 & C 双尺度 & 差值（百分点）& 配对 95\% 区间\\
+\midrule
+可解析率 & 94.74\% & 99.96\% & $+5.22$ & $[4.60,5.84]$\\
+答案正确率 & 27.18\% & 30.02\% & $+2.84$ & $[1.44,4.22]$\\
+整链合法率 & 3.20\% & 4.84\% & $+1.64$ & $[1.02,2.26]$\\
+\TaskThreeNMThd \textbf{联合成功率} & \textbf{2.84\%} & \textbf{4.10\%} & $\mathbf{+1.26}$ & $\mathbf{[0.66,1.86]}$\\
+\bottomrule
+\end{tabular*}
+\par 两组共同成功 58 题，仅 A 成功 84 题，仅 C 成功 147 题，均失败 4,711 题。故 $\Delta=(147-84)/5000$。对同题差值配对重采样 50,000 次，取 2.5\% 与 97.5\% 分位数。区间仅反映抽题波动，每组只使用一个训练种子。
+\TaskThreeNMSub{按参考轨迹的实际更新次数拆分}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\TaskThreeNMThd 实际更新 & 题数 & A 成功 & C 成功 & 净增 & 差值（百分点）\\
+\midrule
+0 次 & 170 & 0 & 0 & 0 & 0.00\\
+1 次 & 1,670 & 132 & 194 & $+62$ & $+3.71$\\
+2 次 & 1,637 & 10 & 11 & $+1$ & $+0.06$\\
+3 次 & 1,523 & 0 & 0 & 0 & 0.00\\
+\bottomrule
+\end{tabular*}
+\TaskThreeNMBoxnote{\textbf{结论}\quad 主指标支持本次预测。63 题净增中，62 题来自一步题。合并两步和三步题，联合成功仅从 $10/3160$ 变为 $11/3160$，差值约 $+0.03$ 个百分点，配对区间为 $[-0.25,0.32]$。现有证据不足以认定多步求解更稳定。}
+\TaskThreeNMStop
+
+% 附录 5
+\TaskThreeNMStart
+\fontsize{10.8}{15.6}\selectfont\renewcommand{\arraystretch}{1.10}
+
+\TaskThreeNMTopic{机制检验与实现对应}
+\TaskThreeNMSub{附录 A\quad 两个尺度分别改变了什么}
+\textbf{参数复制检验}\quad 将训练好的 A 复制到同宽度的 C 结构，同时覆盖两个尺度头的权重与截距。对测试题的 97,804 个有效目标位置，采用真实前缀和双精度前向计算，槽位概率、两个条件均值、对数尺度和逐位置 NLL 的最大绝对差均为 0。由此核对命题一的构造。
+\par\textbf{数值尺度干预}\quad 在上述复制模型上固定其他输出，只把 $v$ 改为 $v+\log 2$。由数值损失公式，逐位置损失变化应为
+\[
+\ell(s,v+\log 2)-\ell(s,v)
+=d_k\log 2-\frac{3\TaskThreeNMNorm e^2}{8\sigma_v^2}.
+\]
+实测与解析差值的最大绝对偏差为 $7.11\times10^{-15}$ 以内。贪心解码选择 $\arg\max_j\pi_j$ 并回写 $\mu_j$，这两步均不读 $\sigma_v$。保持并列规则不变，由前缀归纳可知贪心轨迹不变。实际 5,000 对轨迹逐项相同。随机解码写回 $\mu_j+\sigma_v\xi$，$\xi\sim\mathcal N(0,I)$，其条件分布会随尺度改变。
+\TaskThreeNMSub{真实模型中能观察到多少梯度抵消}
+在 A 的复制模型上把 $s,v$ 看成两个独立输出，以自动微分计算 $g_s,g_v$。解析梯度与自动微分的最大绝对差小于 $5\times10^{-12}$。对至少一项非零的位置，定义
+\[
+\rho=1-\frac{|g_s+g_v|}{|g_s|+|g_v|}.
+\]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\TaskThreeNMThd 真实目标 & 位置数 & 两梯度异号 & $\rho\ge 1/2$ 的位置数\\
+\midrule
+标量 & 37,811 & 3,401 & 208\\
+二维点 & 22,811 & 2,729 & 16\\
+全部数值 & 60,622 & 6,130 & 224\\
+\bottomrule
+\end{tabular*}
+\par 异号占 10.11\%，但其中可能有一项接近零。按探索性阈值 $\rho\ge1/2$，只有 224 个位置，占全部数值位置的 0.37\%。该诊断观察的是第三轮权重下的局部偏导，无法据此确认梯度抵消是整链差异的主要原因。
+\TaskThreeNMSub{公式在仓库中的位置}
+{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\TaskThreeNMThd 数学对象 & 实现与核查点\\
+\midrule
+$D_j,\mu_j,M_j$ & \TaskThreeNMSrc{simplex/simplex/joint_scalar.py}{\TaskThreeNMOp{joint\_scalar.py}} 与 \TaskThreeNMSrc{simplex/simplex/joint_mixed.py}{\TaskThreeNMOp{joint\_mixed.py}} 的 \TaskThreeNMOp{joint\_masses} 省去所有候选共有的 $-\TaskThreeNMNorm q^2/(2\sigma_s^2)$。\\
+$\ell_s+\ell_v$ & \TaskThreeNMOp{MixedDecoder.nll} 用对数配分函数减真实槽位得分，再加条件高斯项。\TaskThreeNMOp{teacher\_forced} 实现前缀错位和掩码。\\
+$s,v$ 与解码 & \TaskThreeNMOp{SplitSigmaDecoder.forward} 读出两个尺度。\TaskThreeNMSrc{simplex/simplex/evaluate.py}{\TaskThreeNMOp{evaluate.py}} 的 \TaskThreeNMOp{generate} 实现回写，\TaskThreeNMSrc{simplex/simplex/scoring.py}{\TaskThreeNMOp{scoring.py}} 执行评分。\\
+\bottomrule
+\end{tabularx}}
+\TaskThreeNMStop
+
+% 附录 6
+\TaskThreeNMStart
+\fontsize{10.8}{15.6}\selectfont\renewcommand{\arraystretch}{1.10}
+
+\TaskThreeNMTopic{哪些错误得到改善，哪些仍然存在}
+\TaskThreeNMSub{附录 B\quad 区分真实前缀与自主生成}
+在同一组真实前缀下，C 的槽位损失和数值损失均有下降。分项均以 97,804 个目标为分母，离散位置的数值项计零。数值密度可以大于 1，故平均负对数似然可以为负。\par
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\TaskThreeNMThd 模型 & 槽位 NLL & 数值 NLL & 联合 NLL & 具体符号命中率\\
+\midrule
+A 共享 & 0.09944 & $-2.49556$ & $-2.39612$ & 88.13\%\\
+C 双尺度 & 0.06029 & $-2.54807$ & $-2.48778$ & 93.12\%\\
+\bottomrule
+\end{tabular*}
+\par 在 60,622 个连续目标上，C 的槽位尺度中位数为 0.07018，数值尺度中位数为 0.00783。其反射点平均欧氏误差从 A 的 0.33016 降至 0.28554，但所有标量的平均绝对误差从 0.57473 升至 0.72300。似然同时评价位置与尺度，不能由其降低推断所有点预测误差均减小。
+\TaskThreeNMSub{自主生成的误差和成本}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\TaskThreeNMThd 模型 & 可解析题数 & 返回点平均误差 & 返回值平均误差 & 生成评测耗时\\
+\midrule
+A 共享 & 4,737 & 0.27003 & 0.17821 & 8.18 秒\\
+C 双尺度 & 4,998 & 0.24237 & 0.16117 & 13.10 秒\\
+\bottomrule
+\end{tabular*}
+\TaskThreeNMNote{平均误差只统计各组可解析题，原始单位，样本集合不同。CPU、PyTorch 2.16.0+cpu、FP32、批量 64，耗时含解码、回放和写盘，不含加载及真实前缀评估。表中为首次计时。复跑耗时分别为 11.51、12.85 秒，两次逐题输出完全相同。}
+\TaskThreeNMSub{两道最终答对却在中途出错的题}
+\textbf{第 147 题，反射点误差。}\quad 两组均选择接受反射。位置 12 要求反射点为 $(-0.88999,0.13880)$。A 的坐标误差为 0.16317，首次超出容差 0.1，最终返回点误差却只有 0.07574。C 的反射点误差为 0.01664，整链及答案均通过。
+\par\textbf{第 117 题，分支与自身数值不一致。}\quad C 先生成 $f_B=0.42260$、$f_G=1.73841$、$f_R=0.48896$。由于 $f_B\le f_R<f_G$，位置 14 应直接接受反射。C 却先扩张，随后又接受反射，答案通过但链不合法。A 在该题联合成功。题号从 1 开始，位置从 0 开始且包含输入。
+\TaskThreeNMSub{证据边界与参考资料}
+\TaskThreeNMNote{项目组固定三轮的历史验证集上，333K、1M、10M 的联合成功率差分别为 $-0.24$、$+1.44$、$+1.00$ 个百分点。规模间方向不完全一致。详见\TaskThreeNMSrc{simplex/task4/sigma/README.md}{历史对照}和\TaskThreeNMSrc{report/task3-theory.md}{项目组理论草稿}。本次新增检验及反例以归档提交 \TaskThreeNMOp{397a556} 为基础。}
+\TaskThreeNMNote{[1] Farinhas et al. \TaskThreeNMHref{https://arxiv.org/abs/2108.02658}{Sparse Communication via Mixed Distributions}. ICLR, 2022.\\{}
+[2] Simon et al. \TaskThreeNMHref{https://openaccess.thecvf.com/content_CVPR_2020/html/Simon_Adaptive_Subspaces_for_Few-Shot_Learning_CVPR_2020_paper.html}{Adaptive Subspaces for Few-Shot Learning}. CVPR, 2020.\\{}
+[3] Seitzer et al. \TaskThreeNMHref{https://openreview.net/forum?id=aPOpXlnV1T}{On the Pitfalls of Heteroscedastic Uncertainty Estimation with Probabilistic Neural Networks}. ICLR, 2022.}
+\TaskThreeNMStop
+\endgroup
+\endinput
