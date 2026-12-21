@@ -1,0 +1,30 @@
+{
+  "analytic": {
+    "shared_t": 1.0,
+    "dual_t": 3.1622776601683795,
+    "dual_r": 0.5,
+    "shared_nll": 2.6099066497880004,
+    "dual_nll": 1.7980852653791723,
+    "gap_nats": 0.811821384408828,
+    "gs_at_shared": -0.75,
+    "gv_at_shared": 0.75,
+    "shared_grad": 0.0
+  },
+  "decoder": {
+    "A_nll": 2.6099066497880004,
+    "C_at_copy": 2.6099066497880004,
+    "C_nll": 1.798085265379172,
+    "C_gradient_at_copy": [
+      -0.75,
+      0.75
+    ],
+    "A_gradient_at_optimum": [
+      -4.440892098500626e-16
+    ],
+    "C_gradient_at_optimum": [
+      4.377029623278059e-16,
+      0.0
+    ],
+    "max_abs_error": 4.440892098500626e-16
+  }
+}

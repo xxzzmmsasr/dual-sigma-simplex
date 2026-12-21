@@ -1,0 +1,127 @@
+{
+  "scope": "full test, FP64 teacher forcing on FP32-packed inputs; FP32 greedy copy vs doubled value sigma",
+  "torch": "2.16.0+cpu",
+  "files": {
+    "task4/shared/1m/last.pt": "f5d99e3802634e1c1594636bae55002b86c4859072081f52b565d62a87dc8775",
+    "control-3epochs/1m/last.pt": "f9ea16adbd70309b1b5e68fbce86e51314491d91b7c006300035675e0450d59c",
+    "data/short-test.jsonl": "de522bb598f39ea9c4a1dd94c5d296781c741fd95483fb5fe990b682be2330b5"
+  },
+  "A_params": 999896,
+  "C_params": 1000057,
+  "valid_targets": 97804,
+  "maximum_absolute_difference": {
+    "loss_decomposition": 1.39920266910108e-14,
+    "copy_NLL": 0.0,
+    "copy_probability": 0.0,
+    "copy_scalar_mean": 0.0,
+    "copy_point_mean": 0.0,
+    "copy_slot_logscale": 0.0,
+    "copy_value_logscale": 0.0,
+    "double_1": 0.0,
+    "double_2": 0.0,
+    "double_3": 0.0,
+    "double_4": 0.0,
+    "double_NLL_delta": 7.105427357601002e-15,
+    "slot_derivative": 4.8511479111180845e-12,
+    "value_derivative": 0.0,
+    "sum_derivative": 1.4210854715202004e-14
+  },
+  "grad_at_A": {
+    "all_numeric": {
+      "n": 60622,
+      "opposite": 6130,
+      "rate": 0.10111840585925902,
+      "1e-06": {
+        "active": 1290,
+        "active_opposite": 653
+      },
+      "0.001": {
+        "active": 945,
+        "active_opposite": 535
+      },
+      "0.01": {
+        "active": 798,
+        "active_opposite": 484
+      },
+      "cancellation_mean": 0.003781806309533962,
+      "cancellation_ge_half": 224
+    },
+    "scalar": {
+      "n": 37811,
+      "opposite": 3401,
+      "rate": 0.08994736981301737,
+      "1e-06": {
+        "active": 794,
+        "active_opposite": 522
+      },
+      "0.001": {
+        "active": 674,
+        "active_opposite": 471
+      },
+      "0.01": {
+        "active": 617,
+        "active_opposite": 444
+      },
+      "cancellation_mean": 0.005640026618487913,
+      "cancellation_ge_half": 208
+    },
+    "point": {
+      "n": 22811,
+      "opposite": 2729,
+      "rate": 0.1196352636885713,
+      "1e-06": {
+        "active": 496,
+        "active_opposite": 131
+      },
+      "0.001": {
+        "active": 271,
+        "active_opposite": 64
+      },
+      "0.01": {
+        "active": 181,
+        "active_opposite": 40
+      },
+      "cancellation_mean": 0.0007016621640840562,
+      "cancellation_ge_half": 16
+    },
+    "reflect_point": {
+      "n": 9513,
+      "opposite": 1830,
+      "rate": 0.1923683380637023,
+      "1e-06": {
+        "active": 494,
+        "active_opposite": 131
+      },
+      "0.001": {
+        "active": 269,
+        "active_opposite": 64
+      },
+      "0.01": {
+        "active": 179,
+        "active_opposite": 40
+      },
+      "cancellation_mean": 0.0016824992772964792,
+      "cancellation_ge_half": 16
+    }
+  },
+  "nll_per_valid_target": {
+    "A": {
+      "slot_nll": 0.09943704565868104,
+      "value_nll": -2.4955601485339622,
+      "joint_nll": -2.396123102875281,
+      "numeric_median_sigma_s": 0.008774893925504972,
+      "numeric_median_sigma_v": 0.008774893925504972,
+      "numeric_median_abs_log_ratio": 0.0
+    },
+    "C": {
+      "slot_nll": 0.0602859625701003,
+      "value_nll": -2.5480662821985076,
+      "joint_nll": -2.487780319628407,
+      "numeric_median_sigma_s": 0.07018388151566554,
+      "numeric_median_sigma_v": 0.007833176769046327,
+      "numeric_median_abs_log_ratio": 2.205305053049462
+    }
+  },
+  "greedy_unchanged": 5000,
+  "greedy_total": 5000
+}

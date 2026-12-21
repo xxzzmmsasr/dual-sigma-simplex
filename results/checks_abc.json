@@ -1,0 +1,25 @@
+{
+  "samples": 5000,
+  "replayed_predictions": 15000,
+  "rounded_reference_with_original_input": {
+    "parseable": 5000,
+    "matched": 5000,
+    "legal": 5000,
+    "joint": 5000,
+    "answer": 5000
+  },
+  "canonical_sha256": {
+    "A": "f5d99e3802634e1c1594636bae55002b86c4859072081f52b565d62a87dc8775",
+    "B": "ee08a236b1f9be09e523346bb72df854bb8cde24d8f89758cc1812ebd6ed7497",
+    "C": "f9ea16adbd70309b1b5e68fbce86e51314491d91b7c006300035675e0450d59c",
+    "test": "de522bb598f39ea9c4a1dd94c5d296781c741fd95483fb5fe990b682be2330b5"
+  },
+  "comparison_python": "3.12.16",
+  "comparison_torch": "2.16.0+cpu",
+  "comparison_numpy": "2.3.5",
+  "paired_resamples": 50000,
+  "seed": 20261221,
+  "reference_action_groups_overlap": true,
+  "inference": "CPU greedy epoch 3; archived training times on MPS",
+  "tolerance": 0.1
+}

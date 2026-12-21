@@ -1,0 +1,22 @@
+{
+  "shared_nll": 2.6099066497880004,
+  "shared_logscale_gradient": 0.0,
+  "slot_gradient": -0.75,
+  "value_gradient": 0.75,
+  "dual_nll": 1.798085265379172,
+  "gap": 0.8118213844088285,
+  "dual_greedy": [
+    "xy",
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "one_sample": [
+    "xy",
+    [
+      -0.215083138338702,
+      0.15627861836723433
+    ]
+  ]
+}

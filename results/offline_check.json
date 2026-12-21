@@ -1,0 +1,24 @@
+{
+  "n_per_model": 5000,
+  "passed_audit": true,
+  "counts": {
+    "A": {
+      "parseable": 4737,
+      "answer": 1359,
+      "legal": 160,
+      "joint": 142
+    },
+    "B": {
+      "parseable": 4992,
+      "answer": 110,
+      "legal": 0,
+      "joint": 0
+    },
+    "C": {
+      "parseable": 4998,
+      "answer": 1501,
+      "legal": 242,
+      "joint": 205
+    }
+  }
+}

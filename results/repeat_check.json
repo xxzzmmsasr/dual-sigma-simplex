@@ -1,0 +1,31 @@
+{
+  "A": {
+    "generation_seconds_runs_1_2": [
+      8.18126233099997,
+      11.510808186000077
+    ],
+    "predictions_sha256_runs_1_2": [
+      "c3aff4530a0c7c86cff7e6bbd5548991c33220317e6f48d5daa7a721be953e0f",
+      "c3aff4530a0c7c86cff7e6bbd5548991c33220317e6f48d5daa7a721be953e0f"
+    ],
+    "metrics_equal_excluding_time": true
+  },
+  "C": {
+    "generation_seconds_runs_1_2": [
+      13.096291905000044,
+      12.850280944999895
+    ],
+    "predictions_sha256_runs_1_2": [
+      "2be8dd52daec282a2e20bcb9f7740b855e1647e35d254893cdbebcde7f2b4d4b",
+      "2be8dd52daec282a2e20bcb9f7740b855e1647e35d254893cdbebcde7f2b4d4b"
+    ],
+    "metrics_equal_excluding_time": true
+  },
+  "identical_files": [
+    "paired.json",
+    "paired.csv",
+    "branches.csv",
+    "counterexample.json",
+    "checks.json"
+  ]
+}
